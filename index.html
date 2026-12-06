@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>PyRUA-Dex: Learning Programmatic Policies for Dexterous Bimanual Manipulation with Coding Agents</title>
-  <meta name="description" content="Coding agents learn programmatic policies for dexterous bimanual manipulation from their own trials in simulation: one frozen program per task, with no language model at test time. SOTA on Bench2Dex (score 72.9); DexJoCo 88.5% and 81.0% under object and full randomization; on a real bimanual platform, frozen programs put cubes in a basket, stack cubes, play the piano, write calligraphy and open hinged objects.">
+  <meta name="description" content="Coding agents learn programmatic policies for dexterous bimanual manipulation from their own trials in simulation: one frozen program per task, with no language model at test time. SOTA on Bench2Dex (score 72.9); DexJoCo 88.5% and 81.0% under object and full randomization; on two real bimanual platforms with different hands, frozen programs put cubes in a basket, stack cubes, play the piano, write calligraphy and open a box.">
   <meta name="keywords" content="Dexterous manipulation, Bimanual manipulation, Coding agents, Policies as code, Bench2Dex, DexJoCo, Real-to-sim-to-real">
   <meta name="author" content="Anonymous Authors">
   <meta name="robots" content="noindex, nofollow">
@@ -12,7 +12,7 @@
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="PyRUA-Dex">
   <meta property="og:title" content="PyRUA-Dex: Learning Programmatic Policies for Dexterous Bimanual Manipulation with Coding Agents">
-  <meta property="og:description" content="Coding agents learn programmatic policies for dexterous bimanual manipulation. SOTA on Bench2Dex (score 72.9); DexJoCo 81.0% under full randomization; on a real bimanual platform, frozen programs put cubes in a basket, stack cubes, play the piano, write calligraphy and open hinged objects.">
+  <meta property="og:description" content="Coding agents learn programmatic policies for dexterous bimanual manipulation. SOTA on Bench2Dex (score 72.9); DexJoCo 81.0% under full randomization; on two real bimanual platforms with different hands, frozen programs put cubes in a basket, stack cubes, play the piano, write calligraphy and open a box.">
   <meta property="og:url" content="https://pyrua-dex.github.io/">
   <meta property="og:image" content="https://pyrua-dex.github.io/static/images/og-teaser.jpg">
   <meta name="twitter:card" content="summary_large_image">
@@ -192,13 +192,13 @@
     <div class="abs-grid">
       <div class="card abstract rv">
         <h3><svg class="ic"><use href="#i-paper"/></svg>Abstract</h3>
-        <p>Learning dexterous manipulation is limited by the scarcity of high-quality demonstrations. We present <b>PyRUA-Dex</b>, in which coding agents develop dexterous manipulation as a <em>programmatic policy</em>, without demonstrations. In <em>exploration</em>, agents explore a task in parallel and a distilling agent condenses their successes into one program; in <em>refinement</em>, the program is made more robust and efficient on randomized layouts. PyRUA-Dex achieves SOTA on Bench2Dex with a score of 72.9 and reaches 81.0% success on DexJoCo under full randomization, ahead of every trained policy on both benchmarks. On a real bimanual platform with two 22-DoF hands, it plays the piano, writes calligraphy and more; learning a new piece from sheet music takes as little as 30 minutes.</p>
+        <p>Learning for dexterous manipulation is limited by the scarcity of high-quality demonstrations: retargeting from human video is imprecise, teleoperation gives no force feedback to the operator, and exoskeleton-based collection is hard to scale up. We present <b>PyRUA-Dex</b>, a framework that enables coding agents to develop dexterous manipulation policies as programs, without demonstrations. The program is developed in two stages. During <em>exploration</em>, multiple agents explore the task in parallel for task skills and ways to compose them, and a distilling agent condenses the successful attempts into a task library and one program. During <em>refinement</em>, this program is improved on randomized layouts for robustness and execution efficiency. In simulation, PyRUA-Dex achieves SOTA on Bench2Dex with a score of 72.9 and reaches 81.0% success on DexJoCo under full randomization, ahead of every trained policy on both benchmarks; an ablation shows that parallel agents, shared memory and state resets are all needed. In real-world experiments on two bimanual platforms with different hands, the programs play the piano, write calligraphy and open a box, succeeding in 86 of 110 and 47 of 80 trials, and learning a new piano piece from sheet music takes as little as 30 minutes.</p>
       </div>
       <div class="glance">
         <div class="g-item rv"><div class="badge"><svg class="ic"><use href="#i-repeat"/></svg></div><div><b>Learned from the agents' own trials</b><span>In simulation, with state resets.</span></div></div>
         <div class="g-item rv"><div class="badge"><svg class="ic"><use href="#i-file-code"/></svg></div><div><b>A programmatic policy, not weights</b><span>One Python program per task, over a shared library of perception and control primitives.</span></div></div>
         <div class="g-item rv"><div class="badge"><svg class="ic"><use href="#i-chip-off"/></svg></div><div><b>No language model at test time</b><span>The program runs frozen at the control rate.</span></div></div>
-        <div class="g-item rv"><div class="badge"><svg class="ic"><use href="#i-robot"/></svg></div><div><b>Two benchmarks and a real robot</b><span>Bench2Dex's 12 arm–hand pairs, DexJoCo's Franka + Allegro, and our FR3 + Sharpa.</span></div></div>
+        <div class="g-item rv"><div class="badge"><svg class="ic"><use href="#i-robot"/></svg></div><div><b>Two benchmarks and two real robots</b><span>Bench2Dex's 12 arm–hand pairs, DexJoCo's Franka + Allegro, and our FR3 + Sharpa and FR3 + Wuji.</span></div></div>
       </div>
     </div>
   </div>

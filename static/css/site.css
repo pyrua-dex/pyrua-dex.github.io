@@ -713,3 +713,10 @@ html:not(.js) .th-tab.on { background: var(--red); }
 .rs-table.trials td.num, .rs-table.trials th.num { white-space: nowrap; }
 .rs-table.trials thead tr:first-child th.num { text-align: center; }
 @media (max-width: 720px) { .rs-table.trials { font-size: 12.5px; } .rs-table.trials th, .rs-table.trials td { padding: 6px 4px; } }
+/* the four glance cards as tall as the abstract beside them (the full abstract is longer): each card takes an equal
+   share of the height and centres its content; stacked under the abstract on narrow screens, as before */
+@media (min-width: 1061px) {
+  .abs-grid { align-items: stretch; }
+  .glance { grid-auto-rows: 1fr; }
+  .g-item { align-items: center; }
+}
