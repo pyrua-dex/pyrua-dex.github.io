@@ -114,7 +114,7 @@
       <button class="hero-snd" type="button" data-hero-sound aria-pressed="false" aria-controls="hero-piano">Sound off</button>
     </div>
   </div>
-  <p class="tldr">Coding agents <b>explore</b> a task in simulation, <b>refine</b> the resulting program stage by stage, and hand over a frozen programmatic policy that runs with no language model at test time.</p>
+  <p class="tldr">Coding agents <b>explore</b> a task in simulation, <b>refine</b> the program stage by stage, and deliver a frozen program that runs with no language model at test time.</p>
 
   <figure class="teaser">
     <div class="clips-h"><svg class="ic"><use href="#i-hand"/></svg><b>Real robot</b><span>two FR3 arms, two Sharpa Wave hands · third-person cameras</span></div>
@@ -150,7 +150,7 @@
       <div class="clip"><video data-auto muted loop playsinline preload="none" poster="static/images/dexjoco/dj_hammer.jpg" aria-label="Hammer nail, DexJoCo, one arm, full randomization"><source src="static/videos/dexjoco/dj_hammer.mp4" type="video/mp4"></video><div class="clip-tag"><b>Hammer nail</b>one arm · rand-full 88.0%</div></div>
       <div class="clip"><video data-auto muted loop playsinline preload="none" poster="static/images/dexjoco/dj_water.jpg" aria-label="Water plant, DexJoCo, one arm, full randomization"><source src="static/videos/dexjoco/dj_water.mp4" type="video/mp4"></video><div class="clip-tag"><b>Water plant</b>one arm · rand-full 79.3%</div></div>
     </div>
-    <figcaption class="cap">Frozen programs at work: on our real robot, in Bench2Dex test episodes and in DexJoCo test episodes under full randomization.</figcaption>
+    <figcaption class="cap">Frozen programs on our real robot and in Bench2Dex and DexJoCo test episodes.</figcaption>
   </figure>
 
   <div class="stats">
@@ -171,7 +171,7 @@
       <div class="badge"><svg class="ic"><use href="#i-bolt"/></svg></div>
       <div class="stat-v">2.4<small>×</small></div>
       <div class="stat-k">the success rate of the same model acting online</div>
-      <div class="stat-t">at the benchmark's step budget, with no tokens at test time</div>
+      <div class="stat-t">at the benchmark's step budget, 0 tokens at test time</div>
     </div>
     <div class="stat">
       <div class="badge"><svg class="ic"><use href="#i-cube"/></svg></div>
@@ -192,13 +192,13 @@
     <div class="abs-grid">
       <div class="card abstract rv">
         <h3><svg class="ic"><use href="#i-paper"/></svg>Abstract</h3>
-        <p>Learning for dexterous manipulation is limited by the scarcity of high-quality demonstrations: retargeting from human video is imprecise, teleoperation gives no force feedback to the operator, and exoskeleton-based collection is hard to scale up. We present <b>PyRUA-Dex</b>, a framework that enables coding agents to develop dexterous manipulation through <em>programmatic policy</em>, without the need of demonstrations. The programmatic policy is developed in two stages: during <em>exploration</em>, multiple agents explore in parallel for task skills and ways to compose them, and a distilling agent condenses the successful attempts into a task library and one program. During <em>refinement</em>, this program is improved through randomized layouts for enhanced robustness and execution efficiency. In simulated environments, PyRUA-Dex achieves SOTA on Bench2Dex with a score of 72.9 and reaches 81.0% success on DexJoCo under full randomization, ahead of every trained policy on both benchmarks. In real world experiments on a bimanual platform with two 22-DoF hands, PyRUA-Dex learns to play piano, write calligraphy, and other tasks efficiently: learning a new piece from sheet music takes as little as 30 minutes. These results suggest that PyRUA-Dex is an effective framework for developing dexterous manipulation policies with coding agents in the absence of high quality dexterous manipulation demonstrations.</p>
+        <p>Learning dexterous manipulation is limited by the scarcity of high-quality demonstrations. We present <b>PyRUA-Dex</b>, in which coding agents develop dexterous manipulation as a <em>programmatic policy</em>, without demonstrations. In <em>exploration</em>, agents explore a task in parallel and a distilling agent condenses their successes into one program; in <em>refinement</em>, the program is made more robust and efficient on randomized layouts. PyRUA-Dex achieves SOTA on Bench2Dex with a score of 72.9 and reaches 81.0% success on DexJoCo under full randomization, ahead of every trained policy on both benchmarks. On a real bimanual platform with two 22-DoF hands, it plays the piano, writes calligraphy and more; learning a new piece from sheet music takes as little as 30 minutes.</p>
       </div>
       <div class="glance">
-        <div class="g-item rv"><div class="badge"><svg class="ic"><use href="#i-repeat"/></svg></div><div><b>Learned from the agents' own trials</b><span>Agents learn from their own trials in simulation, with state resets and the simulator's stage count.</span></div></div>
-        <div class="g-item rv"><div class="badge"><svg class="ic"><use href="#i-file-code"/></svg></div><div><b>A programmatic policy, not weights</b><span>Each task's policy is a Python program over a shared library of perception and control primitives; the final program of task 12 is 2,241 lines in 22 files.</span></div></div>
-        <div class="g-item rv"><div class="badge"><svg class="ic"><use href="#i-chip-off"/></svg></div><div><b>No language model at test time</b><span>The program runs frozen at the control rate, under the benchmark's own protocol and inputs.</span></div></div>
-        <div class="g-item rv"><div class="badge"><svg class="ic"><use href="#i-robot"/></svg></div><div><b>Two benchmarks and a real robot</b><span>Bench2Dex's 12 arm–hand pairs, with 6 to 22 driven joints per hand; DexJoCo's Franka arms with Allegro hands; our FR3 platform with two Sharpa hands.</span></div></div>
+        <div class="g-item rv"><div class="badge"><svg class="ic"><use href="#i-repeat"/></svg></div><div><b>Learned from the agents' own trials</b><span>In simulation, with state resets.</span></div></div>
+        <div class="g-item rv"><div class="badge"><svg class="ic"><use href="#i-file-code"/></svg></div><div><b>A programmatic policy, not weights</b><span>One Python program per task, over a shared library of perception and control primitives.</span></div></div>
+        <div class="g-item rv"><div class="badge"><svg class="ic"><use href="#i-chip-off"/></svg></div><div><b>No language model at test time</b><span>The program runs frozen at the control rate.</span></div></div>
+        <div class="g-item rv"><div class="badge"><svg class="ic"><use href="#i-robot"/></svg></div><div><b>Two benchmarks and a real robot</b><span>Bench2Dex's 12 arm–hand pairs, DexJoCo's Franka + Allegro, and our FR3 + Sharpa.</span></div></div>
       </div>
     </div>
   </div>
@@ -210,61 +210,61 @@
     <div class="sec-head rv">
       <span class="eyebrow"><svg class="ic"><use href="#i-flow"/></svg>Method</span>
       <h2>Exploration, then refinement</h2>
-      <p class="lead">PyRUA-Dex learns one programmatic policy per task in simulation and deploys it as a frozen program. Both stages are carried out by general coding agents, Codex CLI sessions of GPT-6 Astra, each with a shell, its own simulator instance and a library of perception and control primitives shared by all robots (the codebox). Exploration (Stage 1) searches for a program that completes the task at all; refinement (Stage 2) improves how reliably that program completes the task on unseen layouts.</p>
+      <p class="lead">Coding agents (Codex CLI with GPT-6 Astra) learn one program per task in simulation, using the codebox, a library of perception and control primitives shared by all robots. Exploration finds a program that completes the task; refinement makes it reliable on unseen layouts.</p>
     </div>
 
     <figure class="fig rv">
-      <a class="zoom" href="static/images/paper/fig-method.svg?v=20261124h"><img src="static/images/paper/fig-method.svg?v=20261124h" alt="Overview of PyRUA-Dex: the inputs, with object poses and simulator state marked as not given; learning in simulation, with Stage 1, exploration (one agent's loop of exploration with state resets drawn once and marked times eight, shared memory, program evaluation and distillation into one program) and Stage 2, refinement (stage-wise failure analysis, bottleneck refinement, program selection); the frozen program, tested on Bench2Dex and DexJoCo, shown in simulation and, by sim-to-real transfer, in the real world, whose feedback updates the simulation (real-to-sim)" width="2400" height="897" loading="lazy"></a>
-      <figcaption><b>Overview of PyRUA-Dex.</b> All learning takes place in simulation. <b>Stage 1</b> (exploration): eight agents (one is drawn) explore the task, each on a training layout of its own with state resets, and share a memory; their programs are evaluated without the agents and distilled into a task library and one program. <b>Stage 2</b> (refinement): one agent finds the program's bottleneck stage by a stage-wise failure analysis, refines it on randomized layouts and selects the version with the best held-out record. The resulting program runs frozen, without a language model. For the real world, the simulation is built from the real scene (real-to-sim), the frozen program is transferred (sim-to-real), and real-world feedback updates the simulation for the next round of refinement.</figcaption>
+      <a class="zoom" href="static/images/paper/fig-method.svg?v=20261124h"><img src="static/images/paper/fig-method.svg?v=20261124h" alt="Overview of PyRUA-Dex: Stage 1, exploration (agents with state resets, shared memory, program evaluation, distillation); Stage 2, refinement (failure analysis, bottleneck refinement, program selection); the frozen program on Bench2Dex, DexJoCo and the real robot, whose feedback updates the simulation" width="2400" height="897" loading="lazy"></a>
+      <figcaption><b>Overview of PyRUA-Dex.</b> Eight agents explore the task in simulation and their programs are distilled into one (<b>Stage 1</b>); one agent refines the program's bottleneck stage on randomized layouts (<b>Stage 2</b>). Real-world feedback updates the simulation.</figcaption>
     </figure>
 
     <h3 class="h3 rv"><svg class="ic"><use href="#i-layers"/></svg>Two stages, both in simulation</h3>
     <div class="stages">
       <div class="card stage rv">
-        <div class="stage-top"><div class="stage-num">1</div><div><h3>Exploration</h3><p class="stage-goal">find a program that completes the task at all</p></div></div>
+        <div class="stage-top"><div class="stage-num">1</div><div><h3>Exploration</h3><p class="stage-goal">find a program that completes the task</p></div></div>
         <ul class="steps">
-          <li><svg class="ic"><use href="#i-users"/></svg><span><b>Eight agents in parallel.</b> Each receives the task library, a training layout of its own and one of the stages not yet solved.</span></li>
-          <li><svg class="ic"><use href="#i-restore"/></svg><span><b>Exploration with state resets.</b> An agent checkpoints the simulator's state during an episode and resets to a checkpoint, eight times per layout: it retries one stage many times without repeating the stages before it, and queries the stage count after each attempt.</span></li>
-          <li><svg class="ic"><use href="#i-notes"/></svg><span><b>Shared memory.</b> One memory per task in three parts: an event log written automatically, notes kept by a dedicated curating agent (for each stage: the method that reached it, what failed and what is still untried) and a code folder with each function that reached a stage. Every agent receives what is new in its next tool reply.</span></li>
-          <li><svg class="ic"><use href="#i-snow"/></svg><span><b>Program evaluation.</b> Each agent writes a program that reproduces what it achieved; it is evaluated without the agent on eight fresh training layouts.</span></li>
-          <li><svg class="ic"><use href="#i-book"/></svg><span><b>Distillation.</b> A distilling agent writes the task library from the evaluation records and selects the task's program.</span></li>
+          <li><svg class="ic"><use href="#i-users"/></svg><span><b>Eight agents in parallel.</b> Each gets the task library, its own training layout and an unsolved stage.</span></li>
+          <li><svg class="ic"><use href="#i-restore"/></svg><span><b>Exploration with state resets.</b> An agent retries one stage many times from a saved state, reading the stage count after each try.</span></li>
+          <li><svg class="ic"><use href="#i-notes"/></svg><span><b>Shared memory.</b> An event log, a curating agent's notes and the code that reached each stage, seen by all agents.</span></li>
+          <li><svg class="ic"><use href="#i-snow"/></svg><span><b>Program evaluation.</b> Each agent's program is evaluated without the agent on eight fresh training layouts.</span></li>
+          <li><svg class="ic"><use href="#i-book"/></svg><span><b>Distillation.</b> A distilling agent writes the task library and selects the task's program.</span></li>
         </ul>
       </div>
       <div class="card stage s2 rv">
         <div class="stage-top"><div class="stage-num">2</div><div><h3>Refinement</h3><p class="stage-goal">make the program reliable on unseen layouts</p></div></div>
         <ul class="steps">
-          <li><svg class="ic"><use href="#i-search"/></svg><span><b>Stage-wise failure analysis.</b> The program runs on 32 fresh training layouts and the result is broken down by stage, which shows the bottleneck before any change is made.</span></li>
-          <li><svg class="ic"><use href="#i-target"/></svg><span><b>Bottleneck refinement.</b> The agent repairs the stage function with the help of state resets, then measures it with partial rollouts: the program runs only up to that stage on tens of fresh layouts, with twice the benchmark's step budget.</span></li>
+          <li><svg class="ic"><use href="#i-search"/></svg><span><b>Stage-wise failure analysis.</b> Results on 32 fresh training layouts, broken down by stage, show the bottleneck.</span></li>
+          <li><svg class="ic"><use href="#i-target"/></svg><span><b>Bottleneck refinement.</b> The agent repairs that stage with state resets and tests it on tens of fresh layouts.</span></li>
           <li><svg class="ic"><use href="#i-repeat"/></svg><span><b>Retries.</b> With <code>AGAIN = True</code>, a stage function that did not end ok is called again while steps remain.</span></li>
-          <li><svg class="ic"><use href="#i-podium"/></svg><span><b>Program selection.</b> After every 160 training layouts the current version is evaluated without the agent on 32 fresh and 32 held-out layouts, at the benchmark's step budget; of at most 1,500 layouts, the version with the best held-out record is selected.</span></li>
+          <li><svg class="ic"><use href="#i-podium"/></svg><span><b>Program selection.</b> Every 160 training layouts (at most 1,500), the current version is evaluated on 32 held-out layouts; the best one is kept.</span></li>
         </ul>
       </div>
     </div>
     <div class="keep-rule rv">
       <div class="badge"><svg class="ic"><use href="#i-check"/></svg></div>
-      <div><b>Kept only if no worse on validation layouts</b><span>After each stage, the selected program replaces the current one only if it completes no fewer of the task's 32 validation layouts, and then reaches stages no less often. Validation layouts are never shown to an agent; the final program is evaluated frozen under the benchmark's protocol. Training, validation and test layouts are disjoint: agents work only on training layouts, and the benchmark's test layouts are run once, after the program is fixed, so no test result feeds back into development.</span></div>
+      <div><b>Kept only if no worse on validation layouts</b><span>After each stage, the new program replaces the current one only if it completes no fewer of the 32 validation layouts. Test layouts are run once, on the fixed program.</span></div>
     </div>
 
     <h3 class="h3 rv"><svg class="ic"><use href="#i-chain"/></svg>A task is a chain of stages</h3>
-    <p class="h3-lead rv">Learning a task is a search over programs <i>π</i>: maximize the success rate SR(<i>π</i>) on the benchmark's test layouts, subject to a budget of simulated layouts for development.</p>
+    <p class="h3-lead rv">Learning a task is a search over programs <i>π</i>: maximize the test success rate SR(<i>π</i>) subject to a budget of simulated layouts.</p>
     <div class="chain-grid">
       <div class="card rv">
         <span class="k-label">Success factorizes along the chain</span>
         <div class="formula">SR(<i>π</i>) = <i>s</i>(<i>π</i>) <span class="big">∏</span><span class="lim"><i>K</i><span><i>k</i>=1</span></span><i>r</i><sub><i>k</i></sub>(<i>π</i>)</div>
-        <p class="formula-note"><i>r<sub>k</sub></i>, the stage success rate: the fraction of layouts that reach stage <i>k</i> among those that reached the stage before</p>
+        <p class="formula-note"><i>r<sub>k</sub></i>: the fraction of layouts reaching stage <i>k</i> among those that reached the stage before</p>
         <div class="chainviz" role="img" aria-label="Five stages with a success rate of 0.8 each give an overall success rate of 0.33">
           <span class="lk">0.8</span><span class="lk">0.8</span><span class="lk">0.8</span><span class="lk">0.8</span><span class="lk">0.8</span><span class="lk-eq">= 0.33</span>
         </div>
-        <p class="chain-text">Five stages that each hold on 80% of the layouts complete only 33% of them, so a program that worked once fails on most layouts.</p>
-        <p class="chain-text">Because ∂ log SR / ∂<i>r<sub>k</sub></i> = 1 / <i>r<sub>k</sub></i>, the largest gain comes from the least reliable stage, the bottleneck: refinement finds it and raises it.</p>
+        <p class="chain-text">Five stages at 80% each complete 33% of layouts: a program that worked once fails on most.</p>
+        <p class="chain-text">Since ∂ log SR / ∂<i>r<sub>k</sub></i> = 1 / <i>r<sub>k</sub></i>, raising the least reliable stage, the bottleneck, gains the most.</p>
       </div>
       <div class="card rv">
         <span class="k-label">Why two stages</span>
         <ul class="ticks">
-          <li><svg class="ic"><use href="#i-search"/></svg><span><b>Exploration</b> makes every stage success rate positive, <i>r<sub>k</sub></i> &gt; 0: a search over grasps, hand orders and motions on a few layouts.</span></li>
-          <li><svg class="ic"><use href="#i-target"/></svg><span><b>Refinement</b> needs stage success rates estimated over many layouts: once every rate is positive, the product dominates.</span></li>
-          <li><svg class="ic"><use href="#i-repeat"/></svg><span><b>Retries</b> raise a stage's success rate directly. In 68% of the failed validation runs of the programs after exploration, on the 22 tasks they completed at least once, the program had returned with at least 30% of the step budget unused.</span></li>
-          <li><svg class="ic"><use href="#i-podium"/></svg><span><b>The staged form</b> lets every measurement be reported per stage, lets functions written by different agents be combined, and lets a single stage be executed in isolation.</span></li>
+          <li><svg class="ic"><use href="#i-search"/></svg><span><b>Exploration</b> makes every <i>r<sub>k</sub></i> &gt; 0 by searching grasps, hand orders and motions on a few layouts.</span></li>
+          <li><svg class="ic"><use href="#i-target"/></svg><span><b>Refinement</b> then raises the rates, which needs many layouts to measure.</span></li>
+          <li><svg class="ic"><use href="#i-repeat"/></svg><span><b>Retries</b> raise a stage's success rate directly.</span></li>
+          <li><svg class="ic"><use href="#i-podium"/></svg><span><b>The staged form</b> allows per-stage measurement, combining functions from different agents and running one stage alone.</span></li>
         </ul>
       </div>
     </div>
@@ -296,13 +296,13 @@
     codebox.release(<span class="s">"right"</span>)
     seen = codebox.relocate(<span class="s">"screwdriver"</span>)   <span class="c"># measure again</span>
     <span class="k">return</span> Outcome(inside(seen, context[<span class="s">"box"</span>]), <span class="s">"in box"</span>)</code></pre>
-        <div class="code-cap">The template every program fills in, here with two stages: <code>setup</code> measures once what the stages need, and each stage function measures, acts and checks, and returns an outcome. The agents' programs fill each stage with many more calls. <code>codebox</code>: the hand, arm and perception calls below; <code>context</code>: what the functions measured.</div>
+        <div class="code-cap">The template every program fills in: <code>setup</code> measures once; each stage function measures, acts, checks and returns an outcome. <code>codebox</code>: the hand, arm and perception calls below.</div>
       </div>
       <div class="card task-card rv">
         <video data-auto muted loop playsinline preload="none" poster="static/images/bench2dex/b2d_12.jpg" aria-label="Task 12, screwdriver box and hammer, test episode of the program after refinement"><source src="static/videos/bench2dex/b2d_12.mp4" type="video/mp4"></video>
         <div class="task-body">
           <h4>Task 12 · Screwdriver box and hammer</h4>
-          <p>UR5 + RH56DFX · test episode of its final program, 2,241 lines in 22 files · <span class="speed">4×</span></p>
+          <p>UR5 + RH56DFX · final program, 2,241 lines in 22 files · <span class="speed">4×</span></p>
           <div class="mini">
             <div><b>0% → 37.0%</b><span>success rate, <span class="nw">exploration → refinement</span></span></div>
             <div><b>0 → 12 / 32</b><span>validation layouts completed</span></div>
@@ -328,7 +328,7 @@
             <span class="k">break</span>
         todo = [n <span class="k">for</span> n <span class="k">in</span> program.STAGES <span class="k">if</span> <span class="k">not</span> last[n].ok]
         context[<span class="s">"again"</span>] = last    <span class="c"># how each last ended</span></code></pre>
-        <div class="code-cap">Condensed from its code. It calls <code>setup</code>, then the stage functions in order. A failed stage does not stop the ones after it, because each checks on entry what it needs. With <code>AGAIN = True</code>, the stage functions that did not end ok are called again while steps remain and a pass still uses steps.</div>
+        <div class="code-cap">A failed stage does not stop the next, since each checks on entry what it needs. With <code>AGAIN = True</code>, failed stages run again while steps remain.</div>
       </div>
       <div class="card code-card rv">
         <div class="code-head"><span class="dots"><i></i><i></i><i></i></span>episode.log · an example</div>
@@ -343,14 +343,14 @@
     </div>
 
     <h3 class="h3 rv"><svg class="ic"><use href="#i-code"/></svg>Driving dexterous hands: perception and control primitives</h3>
-    <p class="h3-lead rv">Hands are what makes these tasks hard to program: the twelve hands of Bench2Dex have 6 to 22 driven joints, named and arranged differently on each robot, and whether a grasp holds is revealed only by touch. Agents and programs therefore control every robot through one library of primitives, the codebox, which is generated from the robot's description file. It models each hand as fingers and a thumb whose joints are grouped by function, derives which object widths each set of fingers can hold, and exposes hand primitives at that level: shape the hand, grasp an object of a measured size, close until it is held, check that it is still held. Every primitive returns an outcome with its reason, so a program can check each step and retry.</p>
+    <p class="h3-lead rv">The twelve hands of Bench2Dex have 6 to 22 driven joints, named and arranged differently. The codebox, generated from each robot's description file, drives them all with hand-level primitives: shape the hand, grasp an object of a measured size, close until held, check that it is still held.</p>
     <div class="cb-grid">
-      <div class="cb rv"><div class="badge"><svg class="ic"><use href="#i-hand"/></svg></div><h4>Grasps instead of joint angles</h4><p>A model of each hand, built once from the robot's public description without reading any link or joint name: fingers and thumb, and joints grouped by what they do (bend, curl, spread). From it the codebox knows which widths each set of fingers holds; a program asks to grasp an object it has measured, and the codebox picks the fingers and how far to open them. The same calls drive the hands of all 12 Bench2Dex robots, with 6 to 22 driven joints, and the Sharpa hands of our real platform.</p><div class="chips"><span class="chip">shape</span><span class="chip">close</span><span class="chip">grasp</span><span class="chip">release</span></div></div>
-      <div class="cb rv"><div class="badge"><svg class="ic"><use href="#i-route"/></svg></div><h4>Arms: plan whole, then move</h4><p>Arm calls put a frame of the hand at a point, with an approach direction and via points, and solve every pose before anything moves; a call says why a motion cannot run: unreachable, below the measured table, or in need of an arm reconfiguration. All motions run at the joints' speed limits.</p><div class="chips"><span class="chip">move_to</span><span class="chip">arc</span><span class="chip">together</span></div></div>
-      <div class="cb rv"><div class="badge"><svg class="ic"><use href="#i-eye"/></svg></div><h4>Perception</h4><p>SAM 3 masks for a ladder of prompts, combined across the calibrated fixed cameras into position, footprint, height and yaw; wrist cameras measure again from close by.</p><div class="chips"><span class="chip">segment</span><span class="chip">locate</span><span class="chip">relocate</span><span class="chip">look</span><span class="chip">probe</span></div></div>
-      <div class="cb rv"><div class="badge"><svg class="ic"><use href="#i-pulse"/></svg></div><h4>Touch</h4><p>A program does not assume that a grasp held; it checks. Touch comes from the fingertip maps and from joint lag, the gap between a joint's command and its measured position, read against each robot's measured drive response. Every call returns an outcome with its reason, data and steps, so a program checks each step and retries, adjusts or moves on.</p><div class="chips"><span class="chip">holding</span><span class="chip">feel</span><span class="chip">Outcome(ok, reason, data, steps)</span></div></div>
-      <div class="cb cb-wide rv"><div class="badge"><svg class="ic"><use href="#i-pulse"/></svg></div><div><h4>Tactile feedback, in the program and in its development</h4><p>Touch tells a program what vision cannot: whether a finger has met an object and whether a grasp holds. In the program, contact ends motions and verifies their result: a closing finger stops where it meets the object, a hand approaches a surface until it is felt, and after a grasp or a lift the program asks whether the object is held, has slipped or was never grasped. During exploration, an agent reads after any motion what each fingertip pad feels, so it learns why an attempt failed; during refinement, the outcomes that stage functions return on failed layouts show whether to repair the approach, the grasp or the transport.</p></div><div class="chips"><span class="chip">touch</span><span class="chip">close</span></div></div>
-      <div class="cb cb-wide rv"><div class="badge"><svg class="ic"><use href="#i-film"/></svg></div><div><h4>From an episode to a program</h4><p>When an explored layout that reached a stage is closed, the harness compiles the path the agent kept into a recipe, the palm's waypoints relative to the located objects split at every grasp and release, and a draft program in the staged form. The agent turns the draft into a program by closing the loop: measuring again before contact, checking that a hand holds, and stating how each stage function fails.</p></div><div class="chips"><span class="chip">play</span><span class="chip">take</span></div></div>
+      <div class="cb rv"><div class="badge"><svg class="ic"><use href="#i-hand"/></svg></div><h4>Grasps instead of joint angles</h4><p>A hand model built from the robot's public description groups joints by function (bend, curl, spread). A program asks to grasp a measured object; the codebox picks the fingers and the opening. The same calls drive all 12 Bench2Dex hands and our Sharpa hands.</p><div class="chips"><span class="chip">shape</span><span class="chip">close</span><span class="chip">grasp</span><span class="chip">release</span></div></div>
+      <div class="cb rv"><div class="badge"><svg class="ic"><use href="#i-route"/></svg></div><h4>Arms: plan whole, then move</h4><p>Arm calls solve every pose of a motion before anything moves. A call that cannot run says why: unreachable, below the table, or in need of an arm reconfiguration.</p><div class="chips"><span class="chip">move_to</span><span class="chip">arc</span><span class="chip">together</span></div></div>
+      <div class="cb rv"><div class="badge"><svg class="ic"><use href="#i-eye"/></svg></div><h4>Perception</h4><p>SAM 3 masks, combined across the calibrated fixed cameras into position, footprint, height and yaw; wrist cameras measure again from close by.</p><div class="chips"><span class="chip">segment</span><span class="chip">locate</span><span class="chip">relocate</span><span class="chip">look</span><span class="chip">probe</span></div></div>
+      <div class="cb rv"><div class="badge"><svg class="ic"><use href="#i-pulse"/></svg></div><h4>Touch</h4><p>Touch comes from the fingertip maps and from joint lag, the gap between a joint's command and its measured position. Every call returns an outcome with its reason, so a program checks each step.</p><div class="chips"><span class="chip">holding</span><span class="chip">feel</span><span class="chip">Outcome(ok, reason, data, steps)</span></div></div>
+      <div class="cb cb-wide rv"><div class="badge"><svg class="ic"><use href="#i-pulse"/></svg></div><div><h4>Tactile feedback, in the program and in its development</h4><p>Contact ends motions and checks their result: a closing finger stops where it meets the object, and after a grasp the program asks whether the object is held. During exploration, an agent reads each fingertip pad to learn why an attempt failed.</p></div><div class="chips"><span class="chip">touch</span><span class="chip">close</span></div></div>
+      <div class="cb cb-wide rv"><div class="badge"><svg class="ic"><use href="#i-film"/></svg></div><div><h4>From an episode to a program</h4><p>The harness compiles an explored path that reached a stage into palm waypoints relative to the objects and a draft program. The agent then adds measurements before contact and checks that a hand holds.</p></div><div class="chips"><span class="chip">play</span><span class="chip">take</span></div></div>
     </div>
   </div>
 </section>
@@ -361,18 +361,19 @@
     <div class="sec-head rv">
       <span class="eyebrow"><svg class="ic"><use href="#i-hand"/></svg>Real robot</span>
       <h2>From simulation to the real robot</h2>
-      <p class="lead">All learning takes place in a simulation of our platform, and only frozen programs are executed on the robot, with no language-model call. Exploration runs once, as on the benchmarks; refinement is repeated in rounds, and what the robot reveals is written back into the simulation for the next round.</p>
+      <p class="lead">All learning takes place in a calibrated simulation of each platform; the robot runs frozen programs, with no language model. Refinement runs in rounds, and what the robot reveals updates the simulation.</p>
     </div>
     <div class="platform rv">
       <span><svg class="ic"><use href="#i-robot"/></svg>2 × Franka FR3 arms</span>
-      <span><svg class="ic"><use href="#i-hand"/></svg>2 × Sharpa Wave SE hands, 22 joints each</span>
+      <span><svg class="ic"><use href="#i-hand"/></svg>Platform A: 2 × Sharpa Wave SE hands, 22 joints, fingertip force</span>
+      <span><svg class="ic"><use href="#i-hand"/></svg>Platform B: 2 × Wuji Hand 2, 20 joints</span>
       <span><svg class="ic"><use href="#i-camera"/></svg>ZED-M stereo camera above the table</span>
       <span><svg class="ic"><use href="#i-camera"/></svg>RealSense D405 on each wrist</span>
-      <span><svg class="ic"><use href="#i-sim"/></svg>MuJoCo simulation from the platform's calibration</span>
+      <span><svg class="ic"><use href="#i-sim"/></svg>MuJoCo simulation from each platform's calibration</span>
     </div>
 
     <h3 class="h3 rv"><svg class="ic"><use href="#i-film"/></svg>Frozen programs on the real robot</h3>
-    <p class="h3-lead rv">On the real robot, the frozen programs play the piano, put cubes in a basket, stack cubes, write calligraphy with a brush and open hinged objects. They perceive the scene only through the platform's cameras and the hands' sensors.</p>
+    <p class="h3-lead rv">The programs play the piano, put cubes in a basket, stack cubes, write with a brush and open hinged objects, using only the platform's cameras and hand sensors.</p>
     <div class="theater rv" data-theater>
       <div class="th-tabs" role="tablist" aria-label="Task families on the real robot">
         <button class="th-tab on" type="button" role="tab" id="th-tab-piano" aria-controls="th-fam-piano" aria-selected="true"><svg class="ic"><use href="#i-piano"/></svg><span>Piano</span><em>6</em></button>
@@ -384,50 +385,49 @@
       </div>
       <div class="th-stage">
         <section class="th-fam on" id="th-fam-piano" role="tabpanel" aria-labelledby="th-tab-piano" data-n="6" data-start="2">
-          <p class="th-desc"><svg class="ic"><use href="#i-piano"/></svg>Both hands play a piece from its score. One skill shared by the piano family arranges a score for the two hands and plays it; with it a new piece typically takes under an hour of iteration.</p>
-          <p class="th-note">Before each piece the robot calibrates on the keyboard, one key at a time; the films start with the piece.</p>
+          <p class="th-desc"><svg class="ic"><use href="#i-piano"/></svg>Both hands play a piece from its score. With one shared piano skill, a new piece typically takes under an hour.</p>
           <div class="th-track">
             <figure class="th-slide" data-i="0">
               <div class="th-media">
                 <video playsinline preload="none" poster="static/images/real/little-jumping-frog.jpg?v=20261124" aria-label="Little Jumping Frog (小跳蛙), on the real robot"><source src="static/videos/real/little-jumping-frog.mp4?v=20261124" type="video/mp4"></video>
                 <button class="th-play" type="button" aria-label="Play Little Jumping Frog"><svg class="ic"><use href="#i-play"/></svg></button>
               </div>
-              <figcaption><b>Little Jumping Frog</b> <span class="th-zh" lang="zh-CN">小跳蛙</span><span class="th-sub">A children&#x27;s song, tune and bass with two hands.</span><span class="th-dur"><svg class="ic"><use href="#i-clock"/></svg>1:06</span></figcaption>
+              <figcaption><b>Little Jumping Frog</b> <span class="th-zh" lang="zh-CN">小跳蛙</span><span class="th-sub">A children&#x27;s song, tune and bass.</span><span class="th-dur"><svg class="ic"><use href="#i-clock"/></svg>1:06</span></figcaption>
             </figure>
             <figure class="th-slide" data-i="1">
               <div class="th-media">
                 <video playsinline preload="none" poster="static/images/real/night-cruise.jpg?v=20261124" aria-label="Night Cruise (夜间巡航), on the real robot"><source src="static/videos/real/night-cruise.mp4?v=20261124" type="video/mp4"></video>
                 <button class="th-play" type="button" aria-label="Play Night Cruise"><svg class="ic"><use href="#i-play"/></svg></button>
               </div>
-              <figcaption><b>Night Cruise</b> <span class="th-zh" lang="zh-CN">夜间巡航</span><span class="th-sub">Tune and bass with two hands.</span><span class="th-dur"><svg class="ic"><use href="#i-clock"/></svg>1:52</span></figcaption>
+              <figcaption><b>Night Cruise</b> <span class="th-zh" lang="zh-CN">夜间巡航</span><span class="th-sub">Tune and bass.</span><span class="th-dur"><svg class="ic"><use href="#i-clock"/></svg>1:52</span></figcaption>
             </figure>
             <figure class="th-slide" data-i="2">
               <div class="th-media">
                 <video playsinline preload="none" poster="static/images/real/jasmine-flower.jpg?v=20261124" aria-label="Jasmine Flower (茉莉花), on the real robot"><source src="static/videos/real/jasmine-flower.mp4?v=20261124" type="video/mp4"></video>
                 <button class="th-play" type="button" aria-label="Play Jasmine Flower"><svg class="ic"><use href="#i-play"/></svg></button>
               </div>
-              <figcaption><b>Jasmine Flower</b> <span class="th-zh" lang="zh-CN">茉莉花</span><span class="th-sub">The Chinese folk song with two hands.</span><span class="th-dur"><svg class="ic"><use href="#i-clock"/></svg>2:53</span></figcaption>
+              <figcaption><b>Jasmine Flower</b> <span class="th-zh" lang="zh-CN">茉莉花</span><span class="th-sub">A Chinese folk song.</span><span class="th-dur"><svg class="ic"><use href="#i-clock"/></svg>2:53</span></figcaption>
             </figure>
             <figure class="th-slide" data-i="3">
               <div class="th-media">
                 <video playsinline preload="none" poster="static/images/real/huang-sha-zi-ma.jpg?v=20261124" aria-label="What&#x27;s the Rush (慌啥子嘛), on the real robot"><source src="static/videos/real/huang-sha-zi-ma.mp4?v=20261124" type="video/mp4"></video>
                 <button class="th-play" type="button" aria-label="Play What&#x27;s the Rush"><svg class="ic"><use href="#i-play"/></svg></button>
               </div>
-              <figcaption><b>What&#x27;s the Rush</b> <span class="th-zh" lang="zh-CN">慌啥子嘛</span><span class="th-sub">A recent hit song, tune and broken chords with two hands.</span><span class="th-dur"><svg class="ic"><use href="#i-clock"/></svg>3:10</span></figcaption>
+              <figcaption><b>What&#x27;s the Rush</b> <span class="th-zh" lang="zh-CN">慌啥子嘛</span><span class="th-sub">A recent hit, tune and broken chords.</span><span class="th-dur"><svg class="ic"><use href="#i-clock"/></svg>3:10</span></figcaption>
             </figure>
             <figure class="th-slide" data-i="4">
               <div class="th-media">
                 <video playsinline preload="none" poster="static/images/real/canon.jpg?v=20261124" aria-label="Canon (卡农), on the real robot"><source src="static/videos/real/canon.mp4?v=20261124" type="video/mp4"></video>
                 <button class="th-play" type="button" aria-label="Play Canon"><svg class="ic"><use href="#i-play"/></svg></button>
               </div>
-              <figcaption><b>Canon</b> <span class="th-zh" lang="zh-CN">卡农</span><span class="th-sub">Pachelbel&#x27;s Canon with two hands.</span><span class="th-dur"><svg class="ic"><use href="#i-clock"/></svg>3:13</span></figcaption>
+              <figcaption><b>Canon</b> <span class="th-zh" lang="zh-CN">卡农</span><span class="th-sub">Pachelbel&#x27;s Canon.</span><span class="th-dur"><svg class="ic"><use href="#i-clock"/></svg>3:13</span></figcaption>
             </figure>
             <figure class="th-slide" data-i="5">
               <div class="th-media">
                 <video playsinline preload="none" poster="static/images/real/anohana.jpg?v=20261124" aria-label="Anohana (未闻花名), on the real robot"><source src="static/videos/real/anohana.mp4?v=20261124" type="video/mp4"></video>
                 <button class="th-play" type="button" aria-label="Play Anohana"><svg class="ic"><use href="#i-play"/></svg></button>
               </div>
-              <figcaption><b>Anohana</b> <span class="th-zh" lang="zh-CN">未闻花名</span><span class="th-sub">The longest piece, with two hands.</span><span class="th-dur"><svg class="ic"><use href="#i-clock"/></svg>8:13</span></figcaption>
+              <figcaption><b>Anohana</b> <span class="th-zh" lang="zh-CN">未闻花名</span><span class="th-sub">The longest piece.</span><span class="th-dur"><svg class="ic"><use href="#i-clock"/></svg>8:13</span></figcaption>
             </figure>
             <button class="th-nav prev" type="button" aria-label="Previous piano film"><svg class="ic"><use href="#i-chev-l"/></svg></button>
             <button class="th-nav next" type="button" aria-label="Next piano film"><svg class="ic"><use href="#i-chev-r"/></svg></button>
@@ -449,7 +449,7 @@
                 <video playsinline preload="none" poster="static/images/real/clear-cubes.jpg" aria-label="Put the cubes in the basket, on the real robot"><source src="static/videos/real/clear-cubes.mp4?v=2" type="video/mp4"></video>
                 <button class="th-play" type="button" aria-label="Play Put the cubes in the basket"><svg class="ic"><use href="#i-play"/></svg></button>
               </div>
-              <figcaption><b>Put the cubes in the basket</b><span class="th-sub">Both cubes go into the basket, one hand each.</span><span class="th-dur"><svg class="ic"><use href="#i-clock"/></svg>1:34</span></figcaption>
+              <figcaption><b>Put the cubes in the basket</b><span class="th-sub">One hand per cube.</span><span class="th-dur"><svg class="ic"><use href="#i-clock"/></svg>1:34</span></figcaption>
             </figure>
           </div>
         </section>
@@ -461,7 +461,7 @@
                 <video playsinline preload="none" poster="static/images/real/stack-cubes.jpg" aria-label="Stack small cubes, on the real robot"><source src="static/videos/real/stack-cubes.mp4?v=2" type="video/mp4"></video>
                 <button class="th-play" type="button" aria-label="Play Stack small cubes"><svg class="ic"><use href="#i-play"/></svg></button>
               </div>
-              <figcaption><b>Stack small cubes</b><span class="th-sub">Three small cubes, one on top of another.</span><span class="th-dur"><svg class="ic"><use href="#i-clock"/></svg>2:44</span></figcaption>
+              <figcaption><b>Stack small cubes</b><span class="th-sub">Three cubes, one on another.</span><span class="th-dur"><svg class="ic"><use href="#i-clock"/></svg>2:44</span></figcaption>
             </figure>
           </div>
         </section>
@@ -473,7 +473,7 @@
                 <video playsinline preload="none" poster="static/images/real/write-dex.jpg" aria-label="Write “Dex”, on the real robot"><source src="static/videos/real/write-dex.mp4?v=2" type="video/mp4"></video>
                 <button class="th-play" type="button" aria-label="Play Write “Dex”"><svg class="ic"><use href="#i-play"/></svg></button>
               </div>
-              <figcaption><b>Write “Dex”</b><span class="th-sub">The brush writes “Dex” stroke by stroke.</span><span class="th-dur"><svg class="ic"><use href="#i-clock"/></svg>4:50</span></figcaption>
+              <figcaption><b>Write “Dex”</b><span class="th-sub">Stroke by stroke.</span><span class="th-dur"><svg class="ic"><use href="#i-clock"/></svg>4:50</span></figcaption>
             </figure>
           </div>
         </section>
@@ -485,29 +485,47 @@
                 <video playsinline preload="none" poster="static/images/real/open-box.jpg" aria-label="Open a box, on the real robot"><source src="static/videos/real/open-box.mp4?v=2" type="video/mp4"></video>
                 <button class="th-play" type="button" aria-label="Play Open a box"><svg class="ic"><use href="#i-play"/></svg></button>
               </div>
-              <figcaption><b>Open a box</b><span class="th-sub">The hand lifts the box&#x27;s hinged lid open.</span><span class="th-dur"><svg class="ic"><use href="#i-clock"/></svg>1:09</span></figcaption>
+              <figcaption><b>Open a box</b><span class="th-sub">The hand lifts the lid.</span><span class="th-dur"><svg class="ic"><use href="#i-clock"/></svg>1:09</span></figcaption>
             </figure>
           </div>
         </section>
       </div>
     </div>
 
+    <h3 class="h3 rv"><svg class="ic"><use href="#i-podium"/></svg>Real-world trials</h3>
+    <p class="h3-lead rv">Frozen programs on both platforms, 20 trials per task and 10 per piece. Programs developed without fingertip touch succeed in 58 of 110 trials, against 86 with it.</p>
+    <div class="card rv">
+      <table class="rs-table trials">
+        <thead><tr><th rowspan="2">Task</th><th class="num" colspan="2">Platform A</th><th class="num">Platform B</th></tr><tr><th class="num">touch</th><th class="num">no touch</th><th class="num">Wuji Hand 2</th></tr></thead>
+        <tbody>
+          <tr><td>Cubes to basket</td><td class="num">20 / 20</td><td class="num">19 / 20</td><td class="num">19 / 20</td></tr>
+          <tr><td>Stack three cubes</td><td class="num">13 / 20</td><td class="num">6 / 20</td><td class="num">12 / 20</td></tr>
+          <tr><td>Write “Dex”</td><td class="num">9 / 20</td><td class="num">3 / 20</td><td class="num">6 / 20</td></tr>
+          <tr><td>Open the box</td><td class="num">16 / 20</td><td class="num">7 / 20</td><td class="num">10 / 20</td></tr>
+          <tr><td>Ode to Joy</td><td class="num">10 / 10</td><td class="num">8 / 10</td><td class="num">–</td></tr>
+          <tr><td>Twinkle, Twinkle</td><td class="num">10 / 10</td><td class="num">10 / 10</td><td class="num">–</td></tr>
+          <tr><td>Little Jumping Frog</td><td class="num">8 / 10</td><td class="num">5 / 10</td><td class="num">–</td></tr>
+          <tr><td><b>Total</b></td><td class="num"><b>86 / 110</b></td><td class="num"><b>58 / 110</b></td><td class="num"><b>47 / 80</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+
     <h3 class="h3 rv"><svg class="ic"><use href="#i-hand"/></svg>Real-to-sim: a calibrated simulation of the platform</h3>
-    <p class="h3-lead rv">The simulation is a MuJoCo model built from the platform's calibration: the cameras' intrinsics and poses, the hand-eye transforms of the wrist cameras, the table, the transform between the arms and each hand's mount. Objects are reconstructed from photographs or a phone video and a few measured sizes. The hands start from the manufacturer's model of the Sharpa Wave SE and are identified on the real hands, under the controller the robot uses: each joint takes the controller's stiffness and damping, its friction and armature are fitted to single-joint motions at 10, 50 and 150°/s, and its range and limits are the ones the hand reports. The controller's dither is not simulated, and contact stiffness is not identified. What the calibration leaves uncertain, from the hands' gains and friction to camera poses, lighting, distractor objects and object masses, is randomized in every layout.</p>
+    <p class="h3-lead rv">The simulation is a MuJoCo model built from the platform's calibration, with objects reconstructed from photographs or a phone video. The hand model is identified on the real hands: each joint's friction and armature are fitted to single-joint motions at 10, 50 and 150°/s. What stays uncertain is randomized in every layout.</p>
     <div class="num-grid three">
-      <div class="nbox rv"><b>0.12–0.18°</b><span>the simulated joints against the real ones, on motions held out from the fit (median, both hands)</span></div>
+      <div class="nbox rv"><b>0.12–0.18°</b><span>simulated against real joints on held-out motions (median, both hands)</span></div>
       <div class="nbox rv"><b>0.80–3.1°</b><span>the manufacturer's model on the same motions</span></div>
       <div class="nbox rv"><b>0.11–0.22°</b><span>the real hand following its own commands</span></div>
     </div>
 
     <h3 class="h3 rv"><svg class="ic"><use href="#i-sim"/></svg>Real-to-sim-to-real on our platform</h3>
     <figure class="fig rv">
-      <a class="zoom" href="static/images/paper/fig-r2s2r.webp?v=20261125"><img src="static/images/paper/fig-r2s2r.webp?v=20261125" alt="Real-to-sim-to-real on our platform: real-to-sim, what the calibrated simulation shares with the real robot (head and wrist cameras with the simulation's outlines, the identification of the hands' drives, fingertip touch, objects, an instruction of the user); learning in simulation; sim-to-real, the frozen programs on the real robot; and the validation layouts completed after each round of refinement" width="1959" height="898" loading="lazy"></a>
-      <figcaption><b>Real-to-sim-to-real on our platform.</b> (a) Real-to-sim: what the calibrated simulation shares with the real robot (cameras, the hands' drives, fingertip touch, objects and the user's instructions). (b) Learning in simulation: exploration once, refinement in rounds. (c) Sim-to-real: the frozen programs on the real robot, behind a safety guard; one pass from (b) to (c) and back is one round. (d) Validation layouts completed in simulation (of 32) after exploration and after each round of refinement, one chart per task; ×: the program measured again after the simulation was recalibrated.</figcaption>
+      <a class="zoom" href="static/images/paper/fig-r2s2r.webp?v=20261125"><img src="static/images/paper/fig-r2s2r.webp?v=20261125" alt="Real-to-sim-to-real on our platform: what the calibrated simulation shares with the real robot, learning in simulation, the frozen programs on the real robot, and validation layouts completed after each round of refinement" width="1959" height="898" loading="lazy"></a>
+      <figcaption><b>Real-to-sim-to-real on our platform.</b> (a) Real-to-sim: cameras, hand drives, fingertip touch, objects and the user's instructions. (b) Learning in simulation. (c) Frozen programs on the robot. (d) Validation layouts completed (of 32) after each round; ×: after recalibration.</figcaption>
     </figure>
 
     <h3 class="h3 rv"><svg class="ic"><use href="#i-sim"/></svg>Sim-to-real: refinement with real-robot feedback</h3>
-    <p class="h3-lead rv">Validation layouts completed in simulation (of 32) by the program after exploration and after the last round of refinement. After each round the program is executed on the robot, where a safety guard rejects any motion that comes within a few millimeters of a joint limit, the table or the other arm, and what the robot reveals is written back into the simulation: the measured table height, the thumb's coupled swing, softer contacts, a wrist camera kept clear of the table, and the instructions the user gives at the robot. When such an update breaks a program, the next round restores it: Ode to Joy <span class="nw">32 → 0 → 31</span>, Twinkle, Twinkle <span class="nw">32 → 0 → 31</span>, Little Jumping Frog <span class="nw">23 → 0 → 29</span>.</p>
+    <p class="h3-lead rv">Validation layouts completed in simulation (of 32) after exploration and after the last round of refinement. When a simulation update breaks a program, the next round restores it: Ode to Joy <span class="nw">32 → 0 → 31</span>, Twinkle, Twinkle <span class="nw">32 → 0 → 31</span>, Little Jumping Frog <span class="nw">23 → 0 → 29</span>.</p>
     <div class="card rs-card rv">
       <div class="rs-top">
         <div class="legend"><span class="key"><i></i>after exploration</span><span class="key"><i class="s2"></i>after the last round of refinement</span></div>
@@ -523,7 +541,7 @@
         <div class="dumb-row" style="--a:23;--b:29"><div class="dumb-name"><b>Little Jumping Frog</b><small>two hands, tune and bass, eight phrases · 1 round</small></div><div class="track2"><span class="seg"></span><span class="pt" tabindex="0" data-v="23 / 32" data-l="Piano, Little Jumping Frog · after exploration"></span><span class="pt s2" tabindex="0" data-v="29 / 32" data-l="Piano, Little Jumping Frog · after refinement"></span></div><div class="dumb-v">23 → <b>29</b></div></div>
         <div class="dumb-axis" aria-hidden="true"><span class="axis-pad"></span><div class="axis-ticks"><span style="left:0%">0</span><span style="left:25%">8</span><span style="left:50%">16</span><span style="left:75%">24</span><span style="left:100%">32</span></div><span class="axis-unit">of 32</span></div>
       </div>
-      <div class="skill-note"><span class="pill"><svg class="ic"><use href="#i-piano"/></svg>Piano · one skill for the family</span><span>A skill learned once transfers within a task family: with the player distilled from the learned programs, a new piece typically takes 30 minutes to an hour of iteration. Jasmine, Night Cruise, Secret Base, the whole Little Jumping Frog and Canon were produced this way.</span></div>
+      <div class="skill-note"><span class="pill"><svg class="ic"><use href="#i-piano"/></svg>Piano · one skill for the family</span><span>With the player distilled from the learned programs, a new piece typically takes 30 minutes to an hour.</span></div>
       <details class="table-toggle">
         <summary>Show as a table</summary>
         <table class="rs-table">
@@ -552,7 +570,7 @@
     <div class="sec-head rv">
       <span class="eyebrow"><svg class="ic"><use href="#i-podium"/></svg>Results · Bench2Dex</span>
       <h2>PyRUA-Dex sets a new SOTA on Bench2Dex</h2>
-      <p class="lead">26 bimanual tasks, 12 arm–hand embodiments and 4 perturbation channels, 5,200 test episodes under the benchmark's own protocol. Score = 0.45 SR + 0.45 LSCR + 10 Eff.</p>
+      <p class="lead">26 bimanual tasks, 12 arm–hand embodiments, 4 perturbation channels, 5,200 test episodes. Score = 0.45 SR + 0.45 LSCR + 10 Eff.</p>
     </div>
 
     <div class="card lb-card rv">
@@ -576,34 +594,34 @@
           </tbody>
         </table>
       </div>
-      <div class="lb-note">Four-channel means (None, Equi., Inv., Full) of every Bench2Dex leaderboard entry that reports all four channels; ME-Dex 1.5 from its leaderboard submission. Demos: trained on the benchmark's teleoperated demonstrations. IL: imitation learning; VLA: vision-language-action model; WAM: world-action model; VTA: visuo-tactile action model.</div>
+      <div class="lb-note">Four-channel means of every Bench2Dex leaderboard entry that reports all four channels. Demos: trained on the benchmark's demonstrations. IL: imitation learning; VLA: vision-language-action; WAM: world-action model; VTA: visuo-tactile action model.</div>
     </div>
 
     <div class="ins-grid">
-      <div class="card ins rv"><div class="badge"><svg class="ic"><use href="#i-trophy"/></svg></div><div><b>Ahead of every trained policy</b><span>60.6% success and 82.3% stage completion, against 58.6% and 76.3% for ME-Dex 1.5, which fine-tunes a checkpoint per task.</span></div></div>
-      <div class="card ins rv"><div class="badge"><svg class="ic"><use href="#i-shield"/></svg></div><div><b>Robust to perturbations</b><span>Success varies by only 4.1 points across the four channels, and equivariance is the programs' best: a program measures the scene in every episode and computes its motions from that measurement.</span></div></div>
-      <div class="card ins rv"><div class="badge"><svg class="ic"><use href="#i-podium"/></svg></div><div><b>Above the best trained policy on 15 of 26 tasks</b><span>The margin is widest where precision and order decide the task: piano melody 99.5% vs 32.0%, ball sorting 81.5% vs 37.5%.</span></div></div>
+      <div class="card ins rv"><div class="badge"><svg class="ic"><use href="#i-trophy"/></svg></div><div><b>Ahead of every trained policy</b><span>60.6% success and 82.3% stage completion, against 58.6% and 76.3% for ME-Dex 1.5.</span></div></div>
+      <div class="card ins rv"><div class="badge"><svg class="ic"><use href="#i-shield"/></svg></div><div><b>Robust to perturbations</b><span>Success varies by 4.1 points across the four channels: each program measures the scene every episode.</span></div></div>
+      <div class="card ins rv"><div class="badge"><svg class="ic"><use href="#i-podium"/></svg></div><div><b>Above the best trained policy on 15 of 26 tasks</b><span>Widest where precision and order decide: piano melody 99.5% vs 32.0%, ball sorting 81.5% vs 37.5%.</span></div></div>
     </div>
 
     <figure class="fig rv" style="margin-top:22px">
       <a class="zoom" href="static/images/paper/fig-results.webp?v=20261125"><img src="static/images/paper/fig-results.webp?v=20261125" alt="Bench2Dex results: scores of all four-channel entries, success rate against stage completion, and success rate against execution budget" width="1959" height="666" loading="lazy"></a>
-      <figcaption><b>Bench2Dex results.</b> (a) Score of every four-channel entry; the dashed line marks the best trained policy. (b) Success rate against latched stage completion of the same entries. (c) Full-channel success rate against the execution budget; the frozen programs spend no tokens at test time; arrow: the benchmark's own budget; dotted line: where the online agent matches them.</figcaption>
+      <figcaption><b>Bench2Dex results.</b> (a) Score of every four-channel entry. (b) Success rate against latched stage completion. (c) Full-channel success rate against the execution budget; the frozen programs spend no tokens at test time.</figcaption>
     </figure>
     <figure class="fig rv">
       <a class="zoom" href="static/images/paper/fig-pertask.webp?v=20261125"><img src="static/images/paper/fig-pertask.webp?v=20261125" alt="Per-task success rate and stage completion of PyRUA-Dex with the best trained policy on each task" width="1959" height="1134" loading="lazy"></a>
-      <figcaption><b>Per-task results.</b> (a) Success rate and (b) latched stage completion of PyRUA-Dex on each task, with the best trained policy on the task (tick). Triangles: PyRUA-Dex above the best trained policy (15 of 26 tasks in success rate, 14 in stage completion).</figcaption>
+      <figcaption><b>Per-task results.</b> (a) Success rate and (b) latched stage completion on each task, with the best trained policy (tick). Triangles: PyRUA-Dex ahead (15 of 26 tasks in success rate, 14 in stage completion).</figcaption>
     </figure>
 
     <h3 class="h3 rv"><svg class="ic"><use href="#i-target"/></svg>Refinement makes explored programs reliable</h3>
     <div class="num-grid">
       <div class="nbox rv"><b>+13.8</b><span>score points from refinement, <span class="nw">59.1 → 72.9</span></span></div>
       <div class="nbox rv"><b>20 / 26</b><span>tasks raise their success rate; stage completion <span class="nw">67.0% → 82.3%</span></span></div>
-      <div class="nbox rv"><b>68%</b><span>of the failed validation runs after exploration had returned with at least 30% of the step budget unused (341 runs, on the 22 tasks exploration completed at least once)</span></div>
-      <div class="nbox rv"><b class="nw sm">43.6% → 61.7%</b><span>validation layouts completed, against test success <span class="nw">44.6% → 60.6%</span>: the gain carries over to layouts no agent has seen</span></div>
+      <div class="nbox rv"><b>68%</b><span>of failed validation runs after exploration returned with at least 30% of the step budget unused</span></div>
+      <div class="nbox rv"><b class="nw sm">43.6% → 61.7%</b><span>validation layouts completed, against test success <span class="nw">44.6% → 60.6%</span>: the gain holds on unseen layouts</span></div>
     </div>
     <figure class="fig rv">
-      <a class="zoom" href="static/images/paper/fig-stage2.webp?v=20261125"><img src="static/images/paper/fig-stage2.webp?v=20261125" alt="Refinement improves the success rate by repairing the stage at which an explored program fails: how the programs after exploration failed, held-out completions of the versions evaluated during refinement, and task 12 stage by stage" width="1959" height="645" loading="lazy"></a>
-      <figcaption><b>Refinement improves the success rate by repairing the stage at which an explored program fails.</b> (a) Explored programs fail in a way that can be repaired: most failed validation runs return with step budget unused, most stop at a single stage, and few run out of steps (341 runs on the 22 tasks that exploration completed at least once; a run can count in two classes). (b) The repairs hold on unseen layouts, and selection guards against regressions: held-out completions (of 32) mostly rise over the versions evaluated during refinement, and the version with the best held-out record is kept (large dot; version 0 and dotted line: after exploration). (c) The gain comes from the bottleneck: on task 12 the first two stages were reliable after exploration, and repairing the hammer strike opens the last stage.</figcaption>
+      <a class="zoom" href="static/images/paper/fig-stage2.webp?v=20261125"><img src="static/images/paper/fig-stage2.webp?v=20261125" alt="Refinement results: how explored programs failed, held-out completions during refinement, and task 12 stage by stage" width="1959" height="645" loading="lazy"></a>
+      <figcaption><b>Refinement improves the success rate by repairing the stage at which an explored program fails.</b> (a) Most failed runs return with step budget unused and stop at one stage. (b) Held-out completions (of 32) mostly rise; the best version is kept. (c) On task 12, repairing the hammer strike opens the last stage.</figcaption>
     </figure>
 
     <h3 class="h3 rv"><svg class="ic"><use href="#i-bolt"/></svg>Frozen programs outperform the same model acting online</h3>
@@ -616,10 +634,8 @@
           <div><div class="vs-v gray">25.6%</div><div class="vs-k"><b>GPT-6 Astra agent</b>, online<br>11.2M tokens per episode</div></div>
         </div>
         <ul class="ticks">
-          <li><svg class="ic"><use href="#i-clock"/></svg><span>The online agent reaches 61.5% only at ten times the budget (32.1% at 2×, 50.0% at 5×), with 33.7M tokens per episode.</span></li>
-          <li><svg class="ic"><use href="#i-coins"/></svg><span>Developing all 26 tasks took less than a third of the online agent's 58B tokens for the benchmark's 5,200 episodes at 1×: 11.7B in exploration, and 6.6B in refinement on the 23 tasks with recorded counts.</span></li>
-          <li><svg class="ic"><use href="#i-snow"/></svg><span>Every further episode of a frozen program costs no tokens and runs at the control rate.</span></li>
-          <li><svg class="ic"><use href="#i-paper"/></svg><span>The online agent's numbers are the 78 episodes that its report runs at every budget; its separate leaderboard entry of 260 episodes at 1× has 26.2%.</span></li>
+          <li><svg class="ic"><use href="#i-clock"/></svg><span>The online agent needs ten times the budget and 33.7M tokens per episode to reach 61.5%.</span></li>
+          <li><svg class="ic"><use href="#i-coins"/></svg><span>Development took 11.7B tokens in exploration and 6.6B in refinement (23 tasks recorded), under a third of the online agent's 58B for the 5,200 episodes at 1×.</span></li>
         </ul>
       </div>
       <div class="card rv">
@@ -634,7 +650,7 @@
             <tr><td>Median per task</td><td>427M · 21.6 h</td><td>214M · 14.8 h</td></tr>
           </tbody>
         </table>
-        <p class="cost-note">Tasks that were nearly solved were submitted after one evaluation (about four agent hours); the hardest used all or nearly all 1,500 layouts and 21–38 agent hours. Refinement for all 26 tasks ran in about three days of wall-clock time on shared GPU clusters.</p>
+        <p class="cost-note">Refinement for all 26 tasks ran in about three days of wall-clock time.</p>
       </div>
     </div>
   </div>
@@ -646,7 +662,7 @@
     <div class="sec-head rv">
       <span class="eyebrow"><svg class="ic"><use href="#i-cube"/></svg>Results · DexJoCo</span>
       <h2>The method generalizes to a second benchmark</h2>
-      <p class="lead">The same two stages on DexJoCo's 11 tasks for Franka arms with 16-DoF Allegro hands, in MuJoCo, under the official protocol: three seeds of 50 episodes per task and setting. DexJoCo defines no stages, so during development an agent learns only whether an episode succeeded, and its programs see the cameras without calibration; both stages run in rand-full. One frozen program per task serves both settings: rand-obj randomizes object placement and table height, rand-full also camera poses, lighting and tabletop texture. PyRUA-Dex exceeds the best of the benchmark's trained policies on all 11 tasks in both settings, and refinement lifts its success rate from 58.7% to 88.5% under rand-obj and from 64.1% to 81.0% under rand-full.</p>
+      <p class="lead">The same two stages on DexJoCo's 11 tasks (Franka arms, 16-DoF Allegro hands), with episode success as the only feedback. One frozen program per task serves both settings: rand-obj randomizes objects and table height, rand-full also camera poses, lighting and texture. Refinement lifts success from 58.7% to 88.5% under rand-obj and from 64.1% to 81.0% under rand-full.</p>
     </div>
 
     <figure class="dj-clips rv">
@@ -660,7 +676,7 @@
         <div class="clip"><video data-auto muted loop playsinline preload="none" poster="static/images/dexjoco/dj_water.jpg" aria-label="Water plant, DexJoCo, one arm, full randomization"><source src="static/videos/dexjoco/dj_water.mp4" type="video/mp4"></video><div class="clip-tag"><b>Water plant</b>one arm · rand-full 79.3%</div></div>
         <div class="clip"><video data-auto muted loop playsinline preload="none" poster="static/images/dexjoco/dj_tongs.jpg" aria-label="Pinch tongs, DexJoCo, one arm, full randomization"><source src="static/videos/dexjoco/dj_tongs.mp4" type="video/mp4"></video><div class="clip-tag"><b>Pinch tongs</b>one arm · rand-full 91.3%</div></div>
       </div>
-      <figcaption class="cap"><span class="speed">4×</span>Frozen programs in DexJoCo test episodes under full randomization; each seed draws its own camera pose, lighting and table texture (third-person camera).</figcaption>
+      <figcaption class="cap"><span class="speed">4×</span>Frozen programs in DexJoCo test episodes under full randomization.</figcaption>
     </figure>
 
     <div class="card lb-card rv">
@@ -684,14 +700,14 @@
     </div>
 
     <div class="ins-grid">
-      <div class="card ins rv"><div class="badge"><svg class="ic"><use href="#i-podium"/></svg></div><div><b>Above the best trained policy on all 11 tasks</b><span>In both settings. Widest on the bimanual tasks under full randomization: unlocking the iPad 99.3% vs 32.7%, the Tower of Hanoi 95.3% vs 33.3%.</span></div></div>
-      <div class="card ins rv"><div class="badge"><svg class="ic"><use href="#i-shield"/></svg></div><div><b>One program for both settings</b><span>Full randomization costs the programs 7.5 points and the trained policies 9.7–30.4, each trained on demonstrations of its own setting.</span></div></div>
-      <div class="card ins rv"><div class="badge"><svg class="ic"><use href="#i-bolt"/></svg></div><div><b>The same model, online</b><span>At the benchmark's step budget the online agent succeeds in 78.2% with 7.5M tokens per episode, the frozen programs in 81.0% with none; the agent needs twice the budget to match them.</span></div></div>
+      <div class="card ins rv"><div class="badge"><svg class="ic"><use href="#i-podium"/></svg></div><div><b>Above the best trained policy on all 11 tasks</b><span>In both settings, widest on bimanual tasks under full randomization: unlocking the iPad 99.3% vs 32.7%, the Tower of Hanoi 95.3% vs 33.3%.</span></div></div>
+      <div class="card ins rv"><div class="badge"><svg class="ic"><use href="#i-shield"/></svg></div><div><b>One program for both settings</b><span>Full randomization costs the programs 7.5 points and the trained policies 9.7&#8288;–&#8288;30.4.</span></div></div>
+      <div class="card ins rv"><div class="badge"><svg class="ic"><use href="#i-bolt"/></svg></div><div><b>The same model, online</b><span>At the step budget, the online agent reaches 78.2% with 7.5M tokens per episode, the programs 81.0% with none; it needs twice the budget to match them.</span></div></div>
     </div>
 
     <figure class="fig rv" style="margin-top:22px">
-      <a class="zoom" href="static/images/paper/fig-dexjoco.webp?v=20261125"><img src="static/images/paper/fig-dexjoco.webp?v=20261125" alt="DexJoCo results per task: success rate of the programs after exploration and after refinement, two bars per task, under rand-obj and rand-full, and rand-full success rate against the execution budget" width="1959" height="726" loading="lazy"></a>
-      <figcaption><b>DexJoCo results per task.</b> (a) rand-obj and (b) rand-full success rate: the program after exploration (light bar) above the program after refinement (dark bar), with the averages in the panel titles, and the best trained policy on the task (tick). Triangles: PyRUA-Dex above it, on all ten tasks that were refined; the photograph task was not refined and has one bar. (c) rand-full success rate against the execution budget; the frozen programs spend no tokens at test time, the dotted line marks where the online agent matches them, and the diamond is the best trained policy, π<sub>0.5</sub>.</figcaption>
+      <a class="zoom" href="static/images/paper/fig-dexjoco.webp?v=20261125"><img src="static/images/paper/fig-dexjoco.webp?v=20261125" alt="DexJoCo per-task success after exploration and after refinement, under rand-obj and rand-full, and rand-full success against the execution budget" width="1959" height="726" loading="lazy"></a>
+      <figcaption><b>DexJoCo results per task.</b> (a) rand-obj and (b) rand-full success after exploration (light bar) and refinement (dark bar), with the best trained policy (tick). (c) rand-full success against the execution budget.</figcaption>
     </figure>
 
     <div class="card rs-card rv">
@@ -715,7 +731,7 @@
             <tr><td><b>Average</b></td><td></td><td class="num">58.7</td><td class="num"><b>88.5</b></td><td class="num">54.1 (π<sub>0.5</sub>)</td><td class="num">64.1</td><td class="num"><b>81.0</b></td><td class="num">40.3 (π<sub>0.5</sub>)</td></tr>
           </tbody>
         </table>
-        <p class="dj-note">Mean over three seeds of 50 episodes. Trained: the best of the benchmark's five trained policies on the task. <sup>*</sup>Not refined. <sup>†</sup>With a fallback to the fixed camera when the randomized one is absent; without it, 0.0 under rand-obj, and the rand-obj averages would be 49.8 and 79.5 instead of 58.7 and 88.5.</p>
+        <p class="dj-note">Mean over three seeds of 50 episodes. Trained: the best of the benchmark's five trained policies. <sup>*</sup>Not refined. <sup>†</sup>With a fallback to the fixed camera; without it, 0.0 under rand-obj, and rand-obj averages of 49.8 and 79.5 instead of 58.7 and 88.5.</p>
       </details>
     </div>
   </div>

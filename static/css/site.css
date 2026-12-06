@@ -694,3 +694,22 @@ html:not(.js) .th-tab.on { background: var(--red); }
 @media (max-width: 370px) { .links .ic { display: none; } }
 /* the title opens the hero card now that the organization badge above it is gone */
 .hero-card > .title:first-child { margin-top: 4px; }
+
+/* Submission version: without the author block the card is shorter, so the opening keeps the first screen itself
+   (the navigation bar is 58 px) and the card sits in its middle, as on the full page. */
+.hero-opening { min-height: calc(100vh - 58px); min-height: calc(100svh - 58px); display: flex; flex-direction: column;
+  justify-content: center; box-sizing: border-box; }
+.hero-card { width: 100%; box-sizing: border-box; padding: 40px 36px 42px; }
+.hero-card .links { margin-top: 26px; }
+@media (max-width: 760px) { .hero-card { padding: 26px 16px 28px; } }
+/* no lone item on a last row between phone and desktop widths: six clips in 3 columns, eight in 4, three cards in 3 (1 below 860 px) */
+@media (min-width: 721px) and (max-width: 1060px) {
+  .clips.clips-sim { grid-template-columns: repeat(3, 1fr); }
+  .clips:not(.clips-sim):not(.clips-real) { grid-template-columns: repeat(4, 1fr); }
+  .ins-grid { grid-template-columns: repeat(3, 1fr); }
+}
+@media (min-width: 721px) and (max-width: 859px) { .ins-grid { grid-template-columns: 1fr; } }
+/* the real-world trials table: numbers never wrap; on a phone tighter cells so it fits the card */
+.rs-table.trials td.num, .rs-table.trials th.num { white-space: nowrap; }
+.rs-table.trials thead tr:first-child th.num { text-align: center; }
+@media (max-width: 720px) { .rs-table.trials { font-size: 12.5px; } .rs-table.trials th, .rs-table.trials td { padding: 6px 4px; } }
