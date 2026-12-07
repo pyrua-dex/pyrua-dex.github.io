@@ -619,7 +619,7 @@
     </div>
 
     <h3 class="h3 rv"><svg class="ic"><use href="#i-hand"/></svg>Real-to-sim: a calibrated simulation of each platform</h3>
-    <p class="h3-lead rv">The simulation is a MuJoCo model built from the platform's calibration, with objects reconstructed from photographs or a phone video. The hand model is identified on the real hands: each joint's friction and armature are fitted to single-joint motions at 10, 50 and 150°/s. Platform B's simulation is built the same way, with the drives of the Wuji Hand 2 identified on its real hands. What stays uncertain is randomized in every layout.</p>
+    <p class="h3-lead rv">The simulation is a MuJoCo model built from the platform's calibration, with objects reconstructed from photographs or a phone video. The hand drives are identified on the real hands. On platform A, the controller's gains are kept and each joint's friction and armature are fitted to single-joint motions at 10, 50 and 150°/s. Platform B's Wuji Hand 2 runs its own position loop, whose gains are not exposed, so each joint's gain and damping are fitted to its step responses. What stays uncertain is randomized in every layout.</p>
     <span class="k-label grid-label rv">Platform A · joint angle error</span>
     <div class="num-grid three">
       <div class="nbox rv"><b>0.12–0.18°</b><span>simulated against real joints on held-out motions (median, both hands)</span></div>
