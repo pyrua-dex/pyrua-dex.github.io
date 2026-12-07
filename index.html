@@ -192,7 +192,7 @@
     <div class="abs-grid">
       <div class="card abstract rv">
         <h3><svg class="ic"><use href="#i-paper"/></svg>Abstract</h3>
-        <p>Learning for dexterous manipulation is limited by the scarcity of high-quality demonstrations: retargeting from human video is imprecise, teleoperation gives no force feedback to the operator, and exoskeleton-based collection is hard to scale up. We present <b>PyRUA-Dex</b>, a framework that enables coding agents to develop dexterous manipulation policies as programs, without demonstrations. The program is developed in two stages. During <em>exploration</em>, multiple agents explore the task in parallel for task skills and ways to compose them, and a distilling agent condenses the successful attempts into a task library and one program. During <em>refinement</em>, this program is improved on randomized layouts for robustness and execution efficiency. In simulation, PyRUA-Dex achieves SOTA on Bench2Dex with a score of 72.9 and reaches 81.0% success on DexJoCo under full randomization, ahead of every trained policy on both benchmarks; an ablation shows that parallel agents, shared memory and state resets are all needed. In real-world experiments on two bimanual platforms with different hands, the programs play the piano, write calligraphy and open a box, succeeding in 86 of 110 and 47 of 80 trials, and learning a new piano piece from sheet music takes as little as 30 minutes.</p>
+        <p>Learning for dexterous manipulation is limited by the scarcity of high-quality demonstrations: retargeting from human video is imprecise, teleoperation gives no force feedback to the operator, and exoskeleton-based collection is hard to scale up. We present <b>PyRUA-Dex</b>, a framework that enables coding agents to develop dexterous manipulation policies as programs, without demonstrations. The program is developed in two stages. During <em>exploration</em>, multiple agents explore the task in parallel for task skills and ways to compose them, and a distilling agent condenses the successful attempts into a task library and one program. During <em>refinement</em>, this program is improved on randomized layouts for robustness and execution efficiency. In simulation, PyRUA-Dex achieves SOTA on Bench2Dex with a score of 72.9 and reaches 81.0% success on DexJoCo under full randomization, ahead of every trained policy on both benchmarks; an ablation shows that parallel agents, shared memory and state resets are all needed. In real-world experiments on two bimanual platforms with different hands, the programs play the piano, write calligraphy and open a box, succeeding in 86 of 110 and 47 of 80 trials.</p>
       </div>
       <div class="glance">
         <div class="g-item rv"><div class="badge"><svg class="ic"><use href="#i-repeat"/></svg></div><div><b>Learned from the agents' own trials</b><span>In simulation, with state resets.</span></div></div>
@@ -385,7 +385,7 @@
       </div>
       <div class="th-stage">
         <section class="th-fam on" id="th-fam-piano" role="tabpanel" aria-labelledby="th-tab-piano" data-n="6" data-start="2">
-          <p class="th-desc"><svg class="ic"><use href="#i-piano"/></svg>Both hands play a piece from its score. With one shared piano skill, a new piece typically takes under an hour.</p>
+          <p class="th-desc"><svg class="ic"><use href="#i-piano"/></svg>Both hands play a piece from its score. One piano skill, shared by the family, plays new pieces without new rounds of exploration and refinement.</p>
           <div class="th-track">
             <figure class="th-slide" data-i="0">
               <div class="th-media">
@@ -541,7 +541,7 @@
         <div class="dumb-row" style="--a:23;--b:29"><div class="dumb-name"><b>Little Jumping Frog</b><small>two hands, tune and bass, eight phrases · 1 round</small></div><div class="track2"><span class="seg"></span><span class="pt" tabindex="0" data-v="23 / 32" data-l="Piano, Little Jumping Frog · after exploration"></span><span class="pt s2" tabindex="0" data-v="29 / 32" data-l="Piano, Little Jumping Frog · after refinement"></span></div><div class="dumb-v">23 → <b>29</b></div></div>
         <div class="dumb-axis" aria-hidden="true"><span class="axis-pad"></span><div class="axis-ticks"><span style="left:0%">0</span><span style="left:25%">8</span><span style="left:50%">16</span><span style="left:75%">24</span><span style="left:100%">32</span></div><span class="axis-unit">of 32</span></div>
       </div>
-      <div class="skill-note"><span class="pill"><svg class="ic"><use href="#i-piano"/></svg>Piano · one skill for the family</span><span>With the player distilled from the learned programs, a new piece typically takes 30 minutes to an hour.</span></div>
+      <div class="skill-note"><span class="pill"><svg class="ic"><use href="#i-piano"/></svg>Piano · one skill for the family</span><span>With the player distilled from the learned programs, new pieces need no new exploration; five of them are played without a wrong note in 41 of 45 trials.</span></div>
       <details class="table-toggle">
         <summary>Show as a table</summary>
         <table class="rs-table">
