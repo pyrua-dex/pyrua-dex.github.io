@@ -199,7 +199,7 @@
     <div class="abs-grid">
       <div class="card abstract rv">
         <h3><svg class="ic"><use href="#i-paper"/></svg>Abstract</h3>
-        <p>Learning for dexterous manipulation is limited by the scarcity of high-quality demonstrations: retargeting from human video is imprecise, teleoperation gives no force feedback to the operator, and exoskeleton-based collection is hard to scale up. We present <b>PyRUA-Dex</b>, a framework that enables coding agents to develop dexterous manipulation policies as programs, without demonstrations. The program is developed in two stages. During <em>exploration</em>, multiple agents explore the task in parallel for task skills and ways to compose them, and a distilling agent condenses the successful attempts into a task library and one program. During <em>refinement</em>, this program is improved on randomized layouts for robustness and execution efficiency. In simulation, PyRUA-Dex achieves SOTA on Bench2Dex with a score of 72.9 and reaches 81.0% success on DexJoCo under full randomization, ahead of every trained policy on both benchmarks; an ablation shows that parallel agents, shared memory and state resets are all needed. In real-world experiments on two bimanual platforms with different hands, the programs play the piano, write calligraphy and open a box, succeeding in 86 of 110 and 47 of 80 trials.</p>
+        <p>Learning for dexterous manipulation is limited by the scarcity of high-quality demonstrations: retargeting from human video is imprecise, teleoperation gives no force feedback to the operator, and exoskeleton-based collection is hard to scale up. We present <b>PyRUA-Dex</b>, a framework that enables coding agents to develop dexterous manipulation policies as programs, without demonstrations. The program is developed in two stages. During <em>exploration</em>, multiple agents explore the task in parallel for task skills and ways to compose them, and a distilling agent condenses the successful attempts into a task library and one program. During <em>refinement</em>, this program is improved on randomized layouts for robustness. In simulation, PyRUA-Dex achieves SOTA on Bench2Dex with a score of 72.9 and reaches 81.0% success on DexJoCo under full randomization, ahead of every trained policy on both benchmarks; an ablation shows that parallel agents, shared memory and state resets are all needed. In real-world experiments on two bimanual platforms with different hands, the programs play the piano, write calligraphy and open a box, succeeding in 86 of 110 and 47 of 80 trials.</p>
       </div>
       <div class="glance">
         <div class="g-item rv"><div class="badge"><svg class="ic"><use href="#i-repeat"/></svg></div><div><b>Learned from the agents' own trials</b><span>In simulation, with state resets.</span></div></div>
@@ -716,7 +716,7 @@
           </tbody>
         </table>
       </div>
-      <div class="lb-note">Four-channel means of every Bench2Dex leaderboard entry that reports all four channels; below them, PyRUA-Dex after exploration only, and programs the same agent writes without exploration, run once or revised over eight runs. Demos: trained on the benchmark's demonstrations. IL: imitation learning; VLA: vision-language-action; WAM: world-action model; VTA: visuo-tactile action model.</div>
+      <div class="lb-note">Four-channel means of every Bench2Dex leaderboard entry that reports all four channels; below them, PyRUA-Dex after exploration only, and programs the same agent writes without exploration, run once or revised over eight runs. ME-Dex 1.5 is evaluated with its physical force inputs set to zero, as its leaderboard submission states. Demos: trained on the benchmark's demonstrations. IL: imitation learning; VLA: vision-language-action; WAM: world-action model; VTA: visuo-tactile action model.</div>
     </div>
 
     <div class="ins-grid">
@@ -788,7 +788,7 @@
     <h3 class="h3 rv"><svg class="ic"><use href="#i-bolt"/></svg>Frozen programs outperform the same model acting online</h3>
     <div class="online-grid">
       <div class="card rv">
-        <span class="k-label">Full channel, at the benchmark's step budget</span>
+        <span class="k-label">Full channel, at the benchmark's step budget; the online agent on the 78 episodes its report runs at every budget</span>
         <div class="vs">
           <div><div class="vs-v">61.5%</div><div class="vs-k"><b>PyRUA-Dex</b>, frozen programs<br>0 tokens per episode</div></div>
           <div class="vs-x">vs</div>
@@ -796,7 +796,7 @@
         </div>
         <ul class="ticks">
           <li><svg class="ic"><use href="#i-clock"/></svg><span>The online agent needs ten times the budget and 33.7M tokens per episode to reach 61.5%.</span></li>
-          <li><svg class="ic"><use href="#i-coins"/></svg><span>Development took 11.7B tokens in exploration and 6.6B in refinement (23 tasks recorded), under a third of the online agent's 58B for the 5,200 episodes at 1×.</span></li>
+          <li><svg class="ic"><use href="#i-coins"/></svg><span>Development took 11.7B tokens in exploration and 6.6B in refinement (23 of 26 tasks recorded), fewer than the online agent spends on the 5,200 test episodes at the step budget.</span></li>
         </ul>
       </div>
       <div class="card rv">
@@ -823,7 +823,7 @@
     <div class="sec-head rv">
       <span class="eyebrow"><svg class="ic"><use href="#i-cube"/></svg>Results · DexJoCo</span>
       <h2>The method generalizes to a second benchmark</h2>
-      <p class="lead">The same two stages on DexJoCo's 11 tasks (Franka arms, 16-DoF Allegro hands), with episode success as the only feedback. One frozen program per task serves both settings: rand-obj randomizes objects and table height, rand-full also camera poses, lighting and texture. Refinement lifts success from 58.7% to 88.5% under rand-obj and from 64.1% to 81.0% under rand-full.</p>
+      <p class="lead">The same two stages on DexJoCo's 11 tasks (Franka arms, 16-DoF Allegro hands), with episode success as the only feedback; refinement reads the outcomes of the program's own stage functions. One frozen program per task serves both settings: rand-obj randomizes objects and table height, rand-full also camera poses, lighting and texture. Refinement lifts success from 58.7% to 88.5% under rand-obj and from 64.1% to 81.0% under rand-full.</p>
     </div>
 
     <figure class="dj-clips rv">
